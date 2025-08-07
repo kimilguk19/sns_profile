@@ -63,6 +63,7 @@ class HomeScreen extends StatelessWidget {
             ),
             //사용자 이름과 이메일이 들어갈 컨테이너를 만든다.(아래)
             Container(
+              padding: EdgeInsets.all(16.0), // 여기에 padding 속성 추가
               child: Column(
                 // 1Column(칸)아래 4Row(줄)로 구성
                 children: [
@@ -90,19 +91,101 @@ class HomeScreen extends StatelessWidget {
                       ),
                     ], // children
                   ), // Row2
-                  Row(), // Row3
-                  Row(), // Row4
+                  SizedBox(height: 16.0), // Row와 Row 사이의 간격
+                  Row(
+                    children: [
+                      Icon(Icons.email, color: Colors.white, size: 24), // 아이콘
+                      SizedBox(width: 8.0), // 아이콘과 텍스트 사이의 간격
+                      Text(
+                        'Email:',
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 14,
+                        ),
+                      ),
+                    ], // children
+                  ), // Row3
+                  Row(
+                    children: [
+                      Text(
+                        'kmiilguk@knou.ac.kr',
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 19,
+                        ),
+                      ),
+                    ], // children
+                  ), // Row4
                 ], // children
               ),
             ),
             //팔로우 수와 좋아요 수가 들어갈 컨테이너를 만든다.(아래)
             Container(
+              padding: EdgeInsets.all(16.0), // 여기에 padding 속성 추가
               child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly, // 균등하게 배치
                 // 1Row(줄)아래 3Column(칸)로 구성
                 children: [
-                  Column(), // Column1
-                  Column(), // Column2
-                  Column(), // Column3
+                  Column(
+                    children: [
+                      Icon(Icons.people, color: Colors.white, size: 36.0), // 아이콘
+                      SizedBox(height: 8.0), // 아이콘과 텍스트 사이의 간격
+                      Text(
+                        'Followers',
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 19,
+                        ),
+                      ),
+                      Text(
+                        '10000',
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 19,
+                        ),
+                      ),
+                    ], // children
+                  ), // Column1
+                  Column(
+                    children: [
+                      Icon(Icons.people_outline, color: Colors.white, size: 36.0), // 아이콘
+                      SizedBox(height: 8.0), // 아이콘과 텍스트 사이의 간격
+                      Text(
+                        'Following',
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 19,
+                        ),
+                      ),
+                      Text(
+                        '10000',
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 19,
+                        ),
+                      ),
+                    ], // children
+                  ), // Column2
+                  Column(
+                    children: [
+                      Icon(Icons.favorite, color: Colors.white, size: 36.0), // 아이콘
+                      SizedBox(height: 8.0), // 아이콘과 텍스트 사이의 간격
+                      Text(
+                        'Likes',
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 19,
+                        ),
+                      ),
+                      Text(
+                        '10000',
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 19,
+                        ),
+                      ),
+                    ], // children
+                  ), // Column3
                 ], // children
               ),
             ),

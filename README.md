@@ -1,6 +1,6 @@
 # sns_profile
 
-SNS 프로필 (3주차 2교시 작업 소스 입니다.)
+SNS 프로필 (3주차 3교시 작업 소스 입니다.)
 
 ## Getting Started
 
