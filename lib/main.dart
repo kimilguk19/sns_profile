@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart'; //임포트로 패키지 사용하기
+import 'package:flutter/material.dart'; //임포트로 Dart 패키지 사용하기
+import 'dart:math'; //임포트로 Dart SDK 모듈 사용하기
 
 // main()함수는 앱 실행 지점
 void main() {
@@ -28,7 +29,8 @@ class MyApp extends StatelessWidget {
 
 // Scaffold를 포함하는 새로운 StatelessWidget을 만듭니다.
 class HomeScreen extends StatelessWidget {
-  const HomeScreen({super.key});
+  final Random random = Random(); // Random 클래스의 인스턴스를 생성합니다.
+  HomeScreen({super.key}); // 위 final의 영향 때문에 const 삭제
 
   @override
   Widget build(BuildContext context) {
@@ -41,8 +43,8 @@ class HomeScreen extends StatelessWidget {
         decoration: BoxDecoration(
           gradient: LinearGradient(
             colors: [
-              Colors.deepPurple.shade300, // 시작 색상 (연한 deepPurple)
-              Colors.deepPurple.shade900, // 끝 색상 (진한 deepPurple)
+              Colors.deepPurple, // 시작 색상 (연한 deepPurple)
+              Colors.pinkAccent, // 끝 색상 (진한 deepPurple)
             ],
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
@@ -58,18 +60,45 @@ class HomeScreen extends StatelessWidget {
                   color: Colors.white, // 글자색 흰색
                   fontSize: 24, // 폰트 크기 24
                   fontWeight: FontWeight.bold, // 폰트 굵기 두껍게
+                  shadows: [
+                    Shadow(
+                      blurRadius: 10.0, // 그림자 흐림 정도
+                      color: Color.fromARGB(100, 0, 0, 0), // 그림자 색상
+                      offset: Offset(5.0, 5.0), // 그림자 위치
+                    ),
+                  ], // shodows
                 ),
               ),
             ),
             //사용자 이름과 이메일이 들어갈 컨테이너를 만든다.(아래)
             Container(
+              margin: EdgeInsets.all(16.0), // 컨테이너 바깥쪽 여백 추가
               padding: EdgeInsets.all(16.0), // 여기에 padding 속성 추가
+              decoration: BoxDecoration(
+                gradient: LinearGradient( // 그라데이션 추가
+                  colors: [
+                    Colors.deepPurple.shade300, // 연한 deepPurple
+                    Colors.pink.shade200        // 연한 pink
+                  ],
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                ),
+                borderRadius: BorderRadius.circular(20.0), // 둥근 모서리의 반지름을 늘려 더 둥글게 만듭니다.
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withOpacity(0.3), // 그림자 색상 및 투명도 조절
+                    spreadRadius: 3, // 그림자 확산 반경을 약간 늘립니다.
+                    blurRadius: 7, // 그림자 흐림 반경을 약간 늘립니다.
+                    offset: Offset(0, 4), // 그림자 위치 (수평, 수직) - y축으로 조금 더 내립니다.
+                  ),
+                ],
+              ),
               child: Column(
                 // 1Column(칸)아래 4Row(줄)로 구성
                 children: [
                   Row(
                     children: [
-                      Icon(Icons.person, color: Colors.white, size: 24), // 아이콘
+                      Icon(Icons.person, color: Colors.tealAccent, size: 24), // 아이콘
                       SizedBox(width: 8.0), // 아이콘과 텍스트 사이의 간격
                       Text(
                         'Username:',
@@ -94,7 +123,7 @@ class HomeScreen extends StatelessWidget {
                   SizedBox(height: 16.0), // Row와 Row 사이의 간격
                   Row(
                     children: [
-                      Icon(Icons.email, color: Colors.white, size: 24), // 아이콘
+                      Icon(Icons.email, color: Colors.lightBlue, size: 24), // 아이콘
                       SizedBox(width: 8.0), // 아이콘과 텍스트 사이의 간격
                       Text(
                         'Email:',
@@ -128,7 +157,7 @@ class HomeScreen extends StatelessWidget {
                 children: [
                   Column(
                     children: [
-                      Icon(Icons.people, color: Colors.white, size: 36.0), // 아이콘
+                      Icon(Icons.people, color: Colors.amberAccent, size: 36.0), // 아이콘
                       SizedBox(height: 8.0), // 아이콘과 텍스트 사이의 간격
                       Text(
                         'Followers',
@@ -138,7 +167,7 @@ class HomeScreen extends StatelessWidget {
                         ),
                       ),
                       Text(
-                        '10000',
+                        '${random.nextInt(10000)}', // 10000을 넘지 않는 임의의 수를 생성합니다.
                         style: TextStyle(
                           color: Colors.white,
                           fontSize: 19,
@@ -148,7 +177,7 @@ class HomeScreen extends StatelessWidget {
                   ), // Column1
                   Column(
                     children: [
-                      Icon(Icons.people_outline, color: Colors.white, size: 36.0), // 아이콘
+                      Icon(Icons.people_outline, color: Colors.pinkAccent, size: 36.0), // 아이콘
                       SizedBox(height: 8.0), // 아이콘과 텍스트 사이의 간격
                       Text(
                         'Following',
@@ -158,7 +187,7 @@ class HomeScreen extends StatelessWidget {
                         ),
                       ),
                       Text(
-                        '10000',
+                        '${random.nextInt(10000)}', // 10000을 넘지 않는 임의의 수를 생성합니다.
                         style: TextStyle(
                           color: Colors.white,
                           fontSize: 19,
@@ -168,7 +197,7 @@ class HomeScreen extends StatelessWidget {
                   ), // Column2
                   Column(
                     children: [
-                      Icon(Icons.favorite, color: Colors.white, size: 36.0), // 아이콘
+                      Icon(Icons.favorite, color: Colors.redAccent, size: 36.0), // 아이콘
                       SizedBox(height: 8.0), // 아이콘과 텍스트 사이의 간격
                       Text(
                         'Likes',
@@ -178,7 +207,7 @@ class HomeScreen extends StatelessWidget {
                         ),
                       ),
                       Text(
-                        '10000',
+                        '${random.nextInt(10000)}', // 10000을 넘지 않는 임의의 수를 생성합니다.
                         style: TextStyle(
                           color: Colors.white,
                           fontSize: 19,
